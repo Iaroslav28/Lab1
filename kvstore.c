@@ -29,7 +29,7 @@ int setKey(Store *store, char key[], char value[]){
         Entry *newEntries;
 
         if (store->capacity == 0){
-            newCapacity = 4;
+            newCapacity = 2;
         } else{
             newCapacity = store->capacity * 2;
         }
