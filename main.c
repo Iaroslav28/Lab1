@@ -16,13 +16,13 @@ int main(int argc, char *argv[]){
     }
 
     if (argc != 3 || strcmp(argv[1], "run") != 0){
-        fprintf(stderr, "Wrong arguments\n");
+        fprintf(stderr, "Incorret arguments\n");
         return 2;
     }
 
     FILE *file = fopen(argv[2], "r");
     if (file == NULL) {
-        fprintf(stderr, "Cannot open file\n");
+        fprintf(stderr, "Unable to open file\n");
         return 1;
     }
 
@@ -37,7 +37,7 @@ int main(int argc, char *argv[]){
         if (strcmp(command, "SET") == 0){
             fscanf(file, "%64s %4096s", key, value);
             if (setKey(&store, key, value) == 0){
-                fprintf(stderr, "Not enough memory\n");
+                fprintf(stderr, "Lack of memory\n");
                 result = 1;
                 break;
             }
